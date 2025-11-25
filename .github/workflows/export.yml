@@ -1,0 +1,21 @@
+name: Export Ruby 3.3 Image
+on:
+  workflow_dispatch:  # 手动触发
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull ruby:3.3 from Docker Hub
+        run: |
+          docker pull ruby:3.3
+          echo "✅ Pull completed"
+          docker save -o ruby-3.3.tar ruby:3.3
+          ls -lh ruby-3.3.tar
+
+      - name: Upload as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruby-3.3-offline
+          path: ruby-3.3.tar
+          retention-days: 1
